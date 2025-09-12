@@ -1,6 +1,6 @@
 ﻿namespace Demo.DataAccess.Models
 {
-    internal class BaseEntity // Include common properties [Parent]
+    public class BaseEntity // Include common properties [Parent]
     {
         public int Id { get; set; }
         public int CreatedBy { get; set; } // User Id

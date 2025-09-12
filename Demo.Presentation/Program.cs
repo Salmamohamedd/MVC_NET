@@ -1,3 +1,6 @@
+using Demo.DataAccess.Data.Contexts;
+using Microsoft.EntityFrameworkCore;
+
 namespace Demo.Presentation
 {
     public class Program
@@ -8,7 +11,22 @@ namespace Demo.Presentation
 
             #region DI Container
             // Add services to the container.
-            builder.Services.AddControllersWithViews(); 
+            builder.Services.AddControllersWithViews();
+            // Lifetimes [Objects] ==> AddScoped, AddTransient, AddSingleton
+            //builder.Services.AddScoped<ApplicationDbContext>(); // Scoped: one instance per request
+            // AddDbContext ==> Allow DI for DbContext as it allows passing options (including connection string)
+            builder.Services.AddDbContext<ApplicationDbContext>(options =>
+            {
+                //options.UseSqlServer("ConnectionString");
+                options.UseSqlServer(builder.Configuration["ConnectionStrings:DefaultConnectionString"]);
+                options.UseSqlServer(builder.Configuration.GetSection("ConnectionStrings")["DefaultConnectionString"]);
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnectionString"));
+            });
+            // when you create an object from DepartmentRepositories, it will automatically
+            // inject an instance of ApplicationDbContext as it's required for DepartmentRepositories constructor
+            // when you create an object from ApplicationDbContext, it will automatically
+            // inject options configured in AddDbContext method
+            // add ConnectionString in appsettings.json and read it here using Configuration API
             #endregion
 
             var app = builder.Build();
