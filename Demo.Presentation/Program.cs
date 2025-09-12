@@ -34,3 +34,13 @@ namespace Demo.Presentation
         }
     }
 }
+
+
+
+/*
+ Department Module
+ -- Model
+==> Name, Code, Description
+==> Id, CreatedBy, CreatedOn, ModifiedBy, ModifiedOn, IsDeleted (soft delete) [All models] [Parent class]
+ */
+
