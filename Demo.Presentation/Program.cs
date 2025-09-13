@@ -1,5 +1,8 @@
+using Demo.BusinessLogic.Services.Classes;
+using Demo.BusinessLogic.Services.Interfaces;
 using Demo.DataAccess.Data.Contexts;
-using Demo.DataAccess.Data.Repositories;
+using Demo.DataAccess.Data.Repositories.Classes;
+using Demo.DataAccess.Data.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace Demo.Presentation
@@ -19,8 +22,8 @@ namespace Demo.Presentation
             builder.Services.AddDbContext<ApplicationDbContext>(options =>
             {
                 //options.UseSqlServer("ConnectionString");
-                options.UseSqlServer(builder.Configuration["ConnectionStrings:DefaultConnectionString"]);
-                options.UseSqlServer(builder.Configuration.GetSection("ConnectionStrings")["DefaultConnectionString"]);
+                //options.UseSqlServer(builder.Configuration["ConnectionStrings:DefaultConnectionString"]);
+                //options.UseSqlServer(builder.Configuration.GetSection("ConnectionStrings")["DefaultConnectionString"]);
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnectionString"));
             });
             // when you create an object from DepartmentRepositories, it will automatically
@@ -32,6 +35,8 @@ namespace Demo.Presentation
             builder.Services.AddScoped<IDepartmentRepository, DepartmentRepository>();
             // when CLR is asked to create an object from IDepartmentRepository
             // it will create an object from DepartmentRepository and inject it
+
+            builder.Services.AddScoped<IDepartmentService, DepartmentService>();
 
             #endregion
 

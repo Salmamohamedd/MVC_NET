@@ -1,6 +1,7 @@
 ﻿using Demo.DataAccess.Data.Contexts;
+using Demo.DataAccess.Data.Repositories.Interfaces;
 
-namespace Demo.DataAccess.Data.Repositories
+namespace Demo.DataAccess.Data.Repositories.Classes
 {
     // C# 12 => .NET 8 feature => Primary Constructors
     public class DepartmentRepository(ApplicationDbContext _dbContext) : IDepartmentRepository
