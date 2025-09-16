@@ -77,6 +77,72 @@ namespace Demo.Presentation.Controllers
         }
         #endregion
 
-        
+        #region Edit
+        [HttpGet]
+        public IActionResult Edit(int? id)
+        {
+            if (!id.HasValue)
+            {
+                return BadRequest(); // 400
+            }
+            var department = _departmentService.GetDepartmentById(id.Value);
+            if (department is null)
+            {
+                return NotFound(); // 404
+            }
+            var departmentVM = new DepartmentEditViewModel
+            {
+                Code = department.Code,
+                Name = department.Name,
+                Description = department.Description,
+                CreatedOn = department.CreatedOn.HasValue ? department.CreatedOn.Value : default
+            };
+            return View(departmentVM);
+            //return View(department);
+        }
+
+        [HttpPost]
+        public IActionResult Edit([FromRoute] int? id, DepartmentEditViewModel departmentVM)
+        {
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    if (!id.HasValue) return BadRequest();
+                    var updatedDeptDto = new UpdateDepartmentDto()
+                    {
+                        Id = id.Value,
+                        Code = departmentVM.Code,
+                        Description = departmentVM.Description,
+                        Name = departmentVM.Name,
+                        DateOfCreation = departmentVM.CreatedOn
+                    };
+                    int result = _departmentService.UpdateDepartment(updatedDeptDto);
+                    if (result > 0)
+                    {
+                        return RedirectToAction(nameof(Index));
+                    }
+                    else
+                        ModelState.AddModelError(string.Empty, "Department cannot be updated");
+                }
+                catch (Exception ex)
+                {
+                    if (_env.IsDevelopment())
+                    {
+                        _logger.LogError($"Department cannot be updated because : {ex.Message}");
+                    }
+                    else
+                    {
+                        _logger.LogError($"Department cannot be updated because : {ex}");
+                        return View("ErrorView", ex);
+                    }
+                }
+            }
+            return View(departmentVM);
+
+        } 
+        #endregion
+
+
     }
 }
