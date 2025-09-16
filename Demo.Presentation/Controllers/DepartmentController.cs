@@ -1,6 +1,7 @@
 ﻿using Demo.BusinessLogic.DTOs;
 using Demo.BusinessLogic.Services.Classes;
 using Demo.BusinessLogic.Services.Interfaces;
+using Demo.Presentation.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Demo.Presentation.Controllers
@@ -58,5 +59,24 @@ namespace Demo.Presentation.Controllers
             return View(departmentDto);
         }
         #endregion
+
+        #region Details
+        [HttpGet]
+        public IActionResult Details(int? id)
+        {
+            if(!id.HasValue)
+            {
+                return BadRequest(); // 400
+            }
+            var department = _departmentService.GetDepartmentById(id.Value);
+            if (department is null)
+            {
+                return NotFound(); // 404
+            }
+            return View(department);
+        }
+        #endregion
+
+        
     }
 }
