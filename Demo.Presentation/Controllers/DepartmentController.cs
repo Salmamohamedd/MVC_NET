@@ -4,17 +4,13 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Demo.Presentation.Controllers
 {
-    public class DepartmentController : Controller
+    public class DepartmentController(IDepartmentService _departmentService) : Controller
     {
-        private readonly IDepartmentService _departmentService;
-
-        public DepartmentController(IDepartmentService _departmentService)
-        {
-            this._departmentService = _departmentService;
-        }
+        // BaseUrl / Department / Index
         public IActionResult Index()
         {
-            return View();
+            var departments  = _departmentService.GetAllDepartments();
+            return View(departments);
         }
     }
 }
