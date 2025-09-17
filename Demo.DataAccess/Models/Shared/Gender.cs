@@ -1,6 +1,6 @@
 ﻿namespace Demo.DataAccess.Models.Shared
 {
-    internal enum Gender
+    public enum Gender
     {
         Female,
         Male

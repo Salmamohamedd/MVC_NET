@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Demo.DataAccess.Models.EmployeeModule
 {
-    internal enum EmployeeType
+    public enum EmployeeType
     {
         FullTimeEmployee,
         PartTimeEmployee

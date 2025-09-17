@@ -1,4 +1,5 @@
 ﻿using Demo.DataAccess.Models.DepartmentModule;
+using Demo.DataAccess.Models.EmployeeModule;
 using System.Reflection;
 
 namespace Demo.DataAccess.Data.Contexts
@@ -15,5 +16,6 @@ namespace Demo.DataAccess.Data.Contexts
             //modelBuilder.ApplyConfigurationsFromAssembly(typeof(ApplicationDbContext).Assembly);
         }
         public DbSet<Department> Departments { get; set; }
-        }
+        public DbSet<Employee> Employees { get; set; }
+    }
 }

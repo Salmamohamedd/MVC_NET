@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Demo.DataAccess.Models.EmployeeModule
 {
-    internal class Employee : BaseEntity
+    public class Employee : BaseEntity
     {
         public string Name { get; set; } = null!;
         public int Age { get; set; }
