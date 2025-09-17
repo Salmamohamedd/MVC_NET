@@ -1,5 +1,6 @@
 ﻿using Demo.DataAccess.Data.Contexts;
 using Demo.DataAccess.Data.Repositories.Interfaces;
+using Demo.DataAccess.Models.DepartmentModule;
 
 namespace Demo.DataAccess.Data.Repositories.Classes
 {

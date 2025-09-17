@@ -1,4 +1,5 @@
-﻿using System.Reflection;
+﻿using Demo.DataAccess.Models.DepartmentModule;
+using System.Reflection;
 
 namespace Demo.DataAccess.Data.Contexts
 {

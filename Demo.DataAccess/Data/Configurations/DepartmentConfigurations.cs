@@ -1,4 +1,6 @@
 ﻿
+using Demo.DataAccess.Models.DepartmentModule;
+
 namespace Demo.DataAccess.Data.Configurations
 {
     internal class DepartmentConfigurations : IEntityTypeConfiguration<Department>

@@ -140,7 +140,52 @@ namespace Demo.Presentation.Controllers
             }
             return View(departmentVM);
 
-        } 
+        }
+        #endregion
+
+        #region Delete
+        // Get => render the view
+        //[HttpGet]
+        //public IActionResult Delete(int? id)
+        //{
+        //    if (id is null) return BadRequest();
+        //    var department = _departmentService.GetDepartmentById(id.Value);
+        //    if (department is null) return NotFound();
+        //    return View(department);
+        //}
+        [HttpPost]
+        public IActionResult Delete(int id)
+        {
+            if(id == 0) return BadRequest();
+            try
+            {
+                bool isDeleted = _departmentService.DeleteDepartment(id);
+                if (isDeleted)
+                {
+                    return RedirectToAction(nameof(Index));
+                }
+                else
+                {
+                    ModelState.AddModelError(string.Empty, "Department cannot be deleted");
+                }
+            }
+            catch (Exception ex)
+            {
+                if (_env.IsDevelopment())
+                {
+                    _logger.LogError($"Department cannot be deleted because : {ex.Message}");
+                }
+                else
+                {
+                    _logger.LogError($"Department cannot be deleted because : {ex}");
+                    return View("ErrorView");
+                }
+            }
+            return RedirectToAction(nameof(Delete), new { id }); 
+            // this will redirect to the action delete with method post
+            // and send the id as it's required (to not get bad request)
+
+        }
         #endregion
 
 
