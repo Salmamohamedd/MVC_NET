@@ -1,4 +1,4 @@
-﻿namespace Demo.DataAccess.Models
+﻿namespace Demo.DataAccess.Models.Shared
 {
     public class BaseEntity // Include common properties [Parent]
     {
