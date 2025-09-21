@@ -2,6 +2,8 @@
 using Demo.BusinessLogic.DTOs.EmployeeDTOs;
 using Demo.BusinessLogic.Services.Classes;
 using Demo.BusinessLogic.Services.Interfaces;
+using Demo.DataAccess.Models.EmployeeModule;
+using Demo.DataAccess.Models.Shared;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Demo.Presentation.Controllers
@@ -72,6 +74,67 @@ namespace Demo.Presentation.Controllers
                 return NotFound();
             }
             return View(employee);
+        }
+        #endregion
+
+        #region Edit
+        [HttpGet]
+        public IActionResult Edit(int? id)
+        {
+            if (!id.HasValue) return BadRequest();
+            var employee = _employeeService.GetEmployeeById(id.Value);
+            if (employee is null)
+            {
+                return NotFound();
+            }
+            var updateEmployeeDto = new UpdatedEmployeeDto
+            {
+                Id = employee.Id,
+                Name = employee.Name,
+                Age = employee.Age,
+                Address = employee.Address,
+                Salary = employee.Salary,
+                IsActive = employee.IsActive,
+                Email = employee.Email,
+                PhoneNumber = employee.PhoneNumber,
+                HiringDate = employee.HiringDate,
+                Gender = Enum.Parse<Gender>(employee.Gender),
+                EmployeeType = Enum.Parse<EmployeeType>(employee.EmployeeType)
+            };
+            return View(updateEmployeeDto);
+        }
+
+        [HttpPost]
+        public IActionResult Edit([FromRoute] int? id, UpdatedEmployeeDto employeeDto)
+        {
+            if (!id.HasValue || id != employeeDto.Id) return BadRequest();
+            if(!ModelState.IsValid) return View(employeeDto);
+
+            try
+            {
+                int result = _employeeService.UpdateEmployee(employeeDto);
+                if (result > 0)
+                {
+                    return RedirectToAction("Index");
+                }
+                else
+                {
+                    ModelState.AddModelError(string.Empty, "Employee cannot be updated");
+                }
+            }
+            catch (Exception ex)
+            {
+                if (_env.IsDevelopment())
+                {
+                    _logger.LogError($"Employee cannot be updated because : {ex.Message}");
+                }
+                else
+                {
+                    _logger.LogError($"Employee cannot be updated because : {ex}");
+                    return View("ErrorView");
+                }
+            }
+            return View(employeeDto);
         }
         #endregion
     }
