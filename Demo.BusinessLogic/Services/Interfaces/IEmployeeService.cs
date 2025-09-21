@@ -2,10 +2,10 @@
 
 namespace Demo.BusinessLogic.Services.Interfaces
 {
-    internal interface IEmployeeService
+    public interface IEmployeeService
     {
         // GET ALL
-        IEnumerable<EmployeeDto> GetAllEmployee(bool withTracking = false);
+        IEnumerable<EmployeeDto> GetAllEmployees(bool withTracking = false);
         // GET BY ID
         EmployeeDetailsDto? GetEmployeeById(int id);
         // CREATE EMPLOYEE
@@ -13,7 +13,7 @@ namespace Demo.BusinessLogic.Services.Interfaces
         // UPDATE EMPLOYEE
         int UpdateEmployee(UpdatedEmployeeDto employeeDto);
         // DELETE EMPLOYEE
-        int DeleteEmployee(int id);
+        bool DeleteEmployee(int id);
 
     }
 }

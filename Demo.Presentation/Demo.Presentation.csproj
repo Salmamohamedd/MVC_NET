@@ -18,4 +18,8 @@
     <ProjectReference Include="..\Demo.BusinessLogic\Demo.BusinessLogic.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Views\Employee\" />
+  </ItemGroup>
+
 </Project>
