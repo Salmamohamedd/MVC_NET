@@ -1,4 +1,4 @@
-﻿namespace Demo.BusinessLogic.DTOs
+﻿namespace Demo.BusinessLogic.DTOs.DepartmentDTOs
 {
     public class DepartmentDto
     {

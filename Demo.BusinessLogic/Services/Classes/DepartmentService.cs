@@ -1,10 +1,10 @@
-﻿using Demo.BusinessLogic.DTOs;
-using Demo.DataAccess.Data.Contexts;
+﻿using Demo.DataAccess.Data.Contexts;
 using Demo.DataAccess.Data.Repositories.Classes;
 using Demo.DataAccess.Data.Repositories.Interfaces;
 using Demo.BusinessLogic.Factories;
 using Microsoft.Identity.Client;
 using Demo.BusinessLogic.Services.Interfaces;
+using Demo.BusinessLogic.DTOs.DepartmentDTOs;
 
 namespace Demo.BusinessLogic.Services.Classes
 {

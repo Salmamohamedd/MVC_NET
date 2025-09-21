@@ -1,4 +1,5 @@
 ﻿using Demo.BusinessLogic.DTOs;
+using Demo.BusinessLogic.DTOs.DepartmentDTOs;
 using Demo.BusinessLogic.Services.Classes;
 using Demo.BusinessLogic.Services.Interfaces;
 using Demo.Presentation.ViewModels;

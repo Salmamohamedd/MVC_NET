@@ -8,7 +8,7 @@ namespace Demo.DataAccess.Models.EmployeeModule
 {
     public enum EmployeeType
     {
-        FullTimeEmployee,
-        PartTimeEmployee
+        FullTimeEmployee = 1,
+        PartTimeEmployee = 2
     }
 }

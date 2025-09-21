@@ -1,4 +1,4 @@
-﻿using Demo.BusinessLogic.DTOs;
+﻿using Demo.BusinessLogic.DTOs.DepartmentDTOs;
 using Demo.DataAccess.Models.DepartmentModule;
 
 namespace Demo.BusinessLogic.Factories

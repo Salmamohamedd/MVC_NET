@@ -37,6 +37,7 @@ namespace Demo.Presentation
             // it will create an object from DepartmentRepository and inject it
 
             builder.Services.AddScoped<IDepartmentService, DepartmentService>();
+            builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
 
             #endregion
 
