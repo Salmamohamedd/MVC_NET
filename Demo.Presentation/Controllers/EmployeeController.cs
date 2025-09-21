@@ -137,5 +137,38 @@ namespace Demo.Presentation.Controllers
             return View(employeeDto);
         }
         #endregion
+
+        #region Delete
+        [HttpPost]
+        public IActionResult Delete(int id)
+        {
+            if (id == 0) return BadRequest();
+            try
+            {
+                bool isDeleted = _employeeService.DeleteEmployee(id);
+                if (isDeleted)
+                {
+                    return RedirectToAction(nameof(Index));
+                }
+                else
+                {
+                    ModelState.AddModelError(string.Empty, "Employee cannot be deleted");
+                }
+            }
+            catch (Exception ex)
+            {
+                if (_env.IsDevelopment())
+                {
+                    _logger.LogError($"Employee cannot be deleted because : {ex.Message}");
+                }
+                else
+                {
+                    _logger.LogError($"Employee cannot be deleted because : {ex}");
+                    return View("ErrorView");
+                }
+            }
+            return RedirectToAction(nameof(Delete), new {id});
+        }
+        #endregion
     }
 }
