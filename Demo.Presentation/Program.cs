@@ -4,6 +4,7 @@ using Demo.BusinessLogic.Services.Interfaces;
 using Demo.DataAccess.Data.Contexts;
 using Demo.DataAccess.Data.Repositories.Classes;
 using Demo.DataAccess.Data.Repositories.Interfaces;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace Demo.Presentation
@@ -16,7 +17,11 @@ namespace Demo.Presentation
 
             #region DI Container
             // Add services to the container.
-            builder.Services.AddControllersWithViews();
+            //builder.Services.AddControllersWithViews(options =>
+            //{
+            //    options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+            //});
+            builder.Services.AddControllersWithViews(); // MVC
             // Lifetimes [Objects] ==> AddScoped, AddTransient, AddSingleton
             //builder.Services.AddScoped<ApplicationDbContext>(); // Scoped: one instance per request
             // AddDbContext ==> Allow DI for DbContext as it allows passing options (including connection string)

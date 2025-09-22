@@ -28,6 +28,7 @@ namespace Demo.Presentation.Controllers
             return View(); // same name as action [Create]
         } 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public IActionResult Create(CreateDepartmentDto departmentDto)
         {
             if (ModelState.IsValid) // server side validation
@@ -103,6 +104,8 @@ namespace Demo.Presentation.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
+
         public IActionResult Edit([FromRoute] int? id, DepartmentEditViewModel departmentVM)
         {
             if (ModelState.IsValid)
@@ -155,6 +158,7 @@ namespace Demo.Presentation.Controllers
         //    return View(department);
         //}
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public IActionResult Delete(int id)
         {
             if(id == 0) return BadRequest();
