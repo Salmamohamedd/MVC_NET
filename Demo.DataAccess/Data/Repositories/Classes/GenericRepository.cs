@@ -1,6 +1,7 @@
 ﻿using Demo.DataAccess.Data.Contexts;
 using Demo.DataAccess.Data.Repositories.Interfaces;
 using Demo.DataAccess.Models.Shared;
+using System.Linq.Expressions;
 
 namespace Demo.DataAccess.Data.Repositories.Classes
 {
@@ -26,7 +27,6 @@ namespace Demo.DataAccess.Data.Repositories.Classes
 
         public TEntity? GetById(int id) => _dbContext.Set<TEntity>().Find(id);
 
-
         public int Remove(TEntity entity)
         {
             _dbContext.Set<TEntity>().Remove(entity);
@@ -37,6 +37,22 @@ namespace Demo.DataAccess.Data.Repositories.Classes
         {
             _dbContext.Set<TEntity>().Update(entity);
             return _dbContext.SaveChanges();
+        }
+
+        public IEnumerable<TEntity> GetIEnumerable()
+        {
+            return _dbContext.Set<TEntity>();
+        }
+
+        public IQueryable<TEntity> GetIQueryable()
+        {
+            return _dbContext.Set<TEntity>();
+        }
+
+        public IEnumerable<TResult> GetAll<TResult>(Expression<Func<TEntity, TResult>> selector)
+        {
+            return _dbContext.Set<TEntity>().Where(entity => entity.IsDeleted == false)
+                .Select(selector).ToList(); // IQueryable<TResult> => returned as IEnumerable<TResult>
         }
     }
 }
