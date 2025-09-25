@@ -1,8 +1,10 @@
+using Demo.BusinessLogic.Mappings;
 using Demo.BusinessLogic.Services.Classes;
 using Demo.BusinessLogic.Services.Interfaces;
 using Demo.DataAccess.Data.Contexts;
 using Demo.DataAccess.Data.Repositories.Classes;
 using Demo.DataAccess.Data.Repositories.Interfaces;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace Demo.Presentation
@@ -15,7 +17,11 @@ namespace Demo.Presentation
 
             #region DI Container
             // Add services to the container.
-            builder.Services.AddControllersWithViews();
+            //builder.Services.AddControllersWithViews(options =>
+            //{
+            //    options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+            //});
+            builder.Services.AddControllersWithViews(); // MVC
             // Lifetimes [Objects] ==> AddScoped, AddTransient, AddSingleton
             //builder.Services.AddScoped<ApplicationDbContext>(); // Scoped: one instance per request
             // AddDbContext ==> Allow DI for DbContext as it allows passing options (including connection string)
@@ -37,7 +43,10 @@ namespace Demo.Presentation
             // it will create an object from DepartmentRepository and inject it
 
             builder.Services.AddScoped<IDepartmentService, DepartmentService>();
-
+            builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
+            //builder.Services.AddAutoMapper(cfg => { }, typeof(MappingProfile).Assembly);
+            builder.Services.AddAutoMapper(Mapping => Mapping.AddProfile(new MappingProfile()));
+            builder.Services.AddScoped<IEmployeeService, EmployeeService>();
             #endregion
 
             var app = builder.Build();

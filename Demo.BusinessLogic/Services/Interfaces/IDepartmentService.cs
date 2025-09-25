@@ -1,4 +1,4 @@
-﻿using Demo.BusinessLogic.DTOs;
+﻿using Demo.BusinessLogic.DTOs.DepartmentDTOs;
 
 namespace Demo.BusinessLogic.Services.Interfaces
 {
