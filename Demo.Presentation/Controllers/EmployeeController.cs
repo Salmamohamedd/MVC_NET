@@ -4,6 +4,7 @@ using Demo.BusinessLogic.Services.Classes;
 using Demo.BusinessLogic.Services.Interfaces;
 using Demo.DataAccess.Models.EmployeeModule;
 using Demo.DataAccess.Models.Shared;
+using Demo.Presentation.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Demo.Presentation.Controllers
@@ -24,20 +25,33 @@ namespace Demo.Presentation.Controllers
 
         #region Create
         [HttpGet]
-        public IActionResult Create()
+        public IActionResult Create() // CLR action injection
         {
             return View();
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Create(CreateEmployeeDto employeeDto)
+        public IActionResult Create(EmployeeViewModel employeeViewModel)
         {
             if (ModelState.IsValid) 
             {
                 try
                 {
-                    int result = _employeeService.CreateEmployee(employeeDto);
+                    int result = _employeeService.CreateEmployee(new CreateEmployeeDto()
+                    {
+                        Name = employeeViewModel.Name,
+                        Age = employeeViewModel.Age,
+                        Address = employeeViewModel.Address,
+                        IsActive = employeeViewModel.IsActive,
+                        DepartmentId = employeeViewModel.DepartmentId,
+                        Salary = employeeViewModel.Salary,
+                        Email = employeeViewModel.Email,
+                        EmployeeType = employeeViewModel.EmployeeType,
+                        Gender = employeeViewModel.Gender,
+                        PhoneNumber = employeeViewModel.PhoneNumber,
+                        HiringDate = employeeViewModel.HiringDate,
+                    });
                     if (result > 0)
                     {
                         return RedirectToAction("Index");
@@ -60,7 +74,7 @@ namespace Demo.Presentation.Controllers
                     }
                 }
             }
-            return View(employeeDto);
+            return View(employeeViewModel);
         }
         #endregion
 
@@ -88,9 +102,8 @@ namespace Demo.Presentation.Controllers
             {
                 return NotFound();
             }
-            var updateEmployeeDto = new UpdatedEmployeeDto
+            var employeeViewModel = new EmployeeViewModel() // DepartmentId
             {
-                Id = employee.Id,
                 Name = employee.Name,
                 Age = employee.Age,
                 Address = employee.Address,
@@ -100,21 +113,35 @@ namespace Demo.Presentation.Controllers
                 PhoneNumber = employee.PhoneNumber,
                 HiringDate = employee.HiringDate,
                 Gender = Enum.Parse<Gender>(employee.Gender),
-                EmployeeType = Enum.Parse<EmployeeType>(employee.EmployeeType)
+                EmployeeType = Enum.Parse<EmployeeType>(employee.EmployeeType)            
             };
-            return View(updateEmployeeDto);
+            return View(employeeViewModel);
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Edit([FromRoute] int? id, UpdatedEmployeeDto employeeDto)
+        public IActionResult Edit([FromRoute] int? id, EmployeeViewModel employeeViewModel)
         {
-            if (!id.HasValue || id != employeeDto.Id) return BadRequest();
-            if(!ModelState.IsValid) return View(employeeDto);
+            if (!id.HasValue) return BadRequest();
+            if(!ModelState.IsValid) return View(employeeViewModel);
 
             try
             {
-                int result = _employeeService.UpdateEmployee(employeeDto);
+                int result = _employeeService.UpdateEmployee(new UpdatedEmployeeDto()
+                {
+                    Id = id.Value,
+                    Name = employeeViewModel.Name,
+                    Age = employeeViewModel.Age,
+                    Address = employeeViewModel.Address,
+                    Salary = employeeViewModel.Salary,
+                    IsActive = employeeViewModel.IsActive,
+                    Email = employeeViewModel.Email,
+                    PhoneNumber = employeeViewModel.PhoneNumber,
+                    HiringDate = employeeViewModel.HiringDate,
+                    Gender = employeeViewModel.Gender,
+                    EmployeeType = employeeViewModel.EmployeeType,
+                    DepartmentId = employeeViewModel.DepartmentId
+                });
                 if (result > 0)
                 {
                     return RedirectToAction("Index");
@@ -136,7 +163,7 @@ namespace Demo.Presentation.Controllers
                     return View("ErrorView");
                 }
             }
-            return View(employeeDto);
+            return View(employeeViewModel);
         }
         #endregion
 
