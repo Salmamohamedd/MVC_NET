@@ -29,13 +29,19 @@ namespace Demo.Presentation.Controllers
         } 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Create(CreateDepartmentDto departmentDto)
+        public IActionResult Create(DepartmentViewModel departmentViewModel)
         {
             if (ModelState.IsValid) // server side validation
             {
                 try
                 {
-                    int result = _departmentService.AddDepartment(departmentDto);
+                    int result = _departmentService.AddDepartment(new CreateDepartmentDto()
+                    {
+                        Code = departmentViewModel.Code,
+                        Description = departmentViewModel.Description,
+                        DateOfCreation = departmentViewModel.CreatedOn,
+                        Name = departmentViewModel.Name
+                    });
                     if (result > 0)
                     {
                         return RedirectToAction("Index");
@@ -58,7 +64,7 @@ namespace Demo.Presentation.Controllers
                     }
                 }
             }
-            return View(departmentDto);
+            return View(departmentViewModel);
         }
         #endregion
 
@@ -92,7 +98,7 @@ namespace Demo.Presentation.Controllers
             {
                 return NotFound(); // 404
             }
-            var departmentVM = new DepartmentEditViewModel
+            var departmentVM = new DepartmentViewModel
             {
                 Code = department.Code,
                 Name = department.Name,
@@ -106,7 +112,7 @@ namespace Demo.Presentation.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
 
-        public IActionResult Edit([FromRoute] int? id, DepartmentEditViewModel departmentVM)
+        public IActionResult Edit([FromRoute] int? id, DepartmentViewModel departmentVM)
         {
             if (ModelState.IsValid)
             {
