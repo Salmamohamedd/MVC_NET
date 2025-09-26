@@ -22,7 +22,7 @@ namespace Demo.DataAccess.Models.EmployeeModule
         public Gender Gender { get; set; }
         // EmployeeType ==> Enum [FullTimeEmployee, PartTimeEmployee]
         public EmployeeType EmployeeType { get; set; }
-        public Department? Department { get; set; } 
+        public virtual Department? Department { get; set; } 
         public int? DepartmentId { get; set; }
 
     }

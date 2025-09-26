@@ -10,28 +10,9 @@ namespace Demo.BusinessLogic.Services.Classes
     {
         public IEnumerable<EmployeeDto> GetAllEmployees(bool withTracking = false)
         {
-            //return _employeeRepository.GetAll(e => new EmployeeDto
-            //{
-            //    Id = e.Id,
-            //    Name = e.Name,
-            //    Age = e.Age,
-            //    Salary = e.Salary
-            //}).Where(e => e.Age > 27); // filteration happens in memory
             var employees = _employeeRepository.GetAll(withTracking);
-            // src => IEnumerable<Employee>, dest => IEnumerable<EmployeeDto>
             var employeesDtos = _mapper.Map<IEnumerable<Employee>, IEnumerable<EmployeeDto>>(employees);
-            //var employeesDtos = employees.Select(e => new EmployeeDto
-            //{
-            //    Id = e.Id,
-            //    Name = e.Name,
-            //    Age = e.Age,
-            //    Salary = e.Salary,
-            //    IsActive = e.IsActive,
-            //    Email = e.Email,
-            //    Gender = e.Gender.ToString(),
-            //    EmployeeType = e.EmployeeType.ToString()
-
-            //});
+            
             return employeesDtos;
         }
 

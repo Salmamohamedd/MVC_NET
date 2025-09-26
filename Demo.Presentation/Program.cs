@@ -31,6 +31,7 @@ namespace Demo.Presentation
                 //options.UseSqlServer(builder.Configuration["ConnectionStrings:DefaultConnectionString"]);
                 //options.UseSqlServer(builder.Configuration.GetSection("ConnectionStrings")["DefaultConnectionString"]);
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnectionString"));
+                options.UseLazyLoadingProxies();
             });
             // when you create an object from DepartmentRepositories, it will automatically
             // inject an instance of ApplicationDbContext as it's required for DepartmentRepositories constructor

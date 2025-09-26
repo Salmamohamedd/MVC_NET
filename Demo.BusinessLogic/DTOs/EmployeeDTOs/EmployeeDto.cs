@@ -16,5 +16,6 @@ namespace Demo.BusinessLogic.DTOs.EmployeeDTOs
         public string Gender { get; set; } // Enum in model
         [Display(Name = "Employee Type")]
         public string EmployeeType { get; set; } // Enum in model
+        public string? Department { get; set; } // Department name
     }
 }
