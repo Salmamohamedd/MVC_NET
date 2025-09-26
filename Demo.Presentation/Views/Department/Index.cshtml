@@ -1,8 +1,21 @@
-﻿@using Demo.BusinessLogic.DTOs.DepartmentDTOs
-@model IEnumerable<DepartmentDto>
+﻿@model IEnumerable<DepartmentDto>
 @{
     ViewData["Title"] = "Index";
+    var departmentDto = @ViewData["Message"] as DepartmentDto;
 }
+
+@* ViewData => enforce type safety [strongly typed] => compiler  *@
+@* ViewBag => cannot enforce type safety [weakly typed] => clr *@
+
+@* Readable and most common => ViewBag [No Casting] *@
+@* better performance => ViewData => type checking at compile time *@
+@* we use ViewData because it's safer *@
+<div class="alert alert-success">
+    @departmentDto.Name
+</div>
+<div class="alert alert-danger">
+    @ViewBag.Message.Name
+</div>
 
 <h1 class="my-3">All Departments</h1>
 <br />

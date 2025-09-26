@@ -12,9 +12,28 @@ namespace Demo.Presentation.Controllers
     {
         // BaseUrl / Department / Index
         #region Index
+        // ViewData & ViewBag are called ViewStorage => Deal with the same storage
+        // Extra info [Extra data]
+        // you can send data from
+        // 1] controller => view
+        // 2] view => partial view
+        // 1] view => Layout
+        // ViewData [Safe] => compile time => .NET 3.5
+        // ViewBag [Unsafe] => runtime => .NET 4.0 => dynamic
         [HttpGet]
         public IActionResult Index()
         {
+            //ViewData["Message"] = "Hello from view data"; // key is string and value is object
+            //ViewBag.Message01 = "Hello from view bag";
+
+            ViewData["Message"] = new DepartmentDto()
+            {
+                Name = "Test"
+            };
+            ViewBag.Message = new DepartmentDto()
+            {
+                Name = "Test"
+            };
             var departments = _departmentService.GetAllDepartments();
             return View(departments);
         }
