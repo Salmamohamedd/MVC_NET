@@ -8,11 +8,18 @@ namespace Demo.BusinessLogic.Services.Classes
 {
     public class EmployeeService(IEmployeeRepository _employeeRepository, IMapper _mapper) : IEmployeeService
     {
-        public IEnumerable<EmployeeDto> GetAllEmployees(bool withTracking = false)
+        public IEnumerable<EmployeeDto> GetAllEmployees(string? EmployeeSearchName, bool withTracking = false)
         {
-            var employees = _employeeRepository.GetAll(withTracking);
+            IEnumerable<Employee> employees;
+            if (!String.IsNullOrEmpty(EmployeeSearchName))
+            {
+                employees = _employeeRepository.GetAll(e => e.Name.ToLower().Contains(EmployeeSearchName.ToLower()));
+            }
+            else
+            {
+                employees = _employeeRepository.GetAll(withTracking);
+            }
             var employeesDtos = _mapper.Map<IEnumerable<Employee>, IEnumerable<EmployeeDto>>(employees);
-            
             return employeesDtos;
         }
 

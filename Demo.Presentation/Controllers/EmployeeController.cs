@@ -16,9 +16,9 @@ namespace Demo.Presentation.Controllers
         // BaseUrl/Employee/Index => send data from controller to view
         #region Index
         [HttpGet]
-        public IActionResult Index()
+        public IActionResult Index(string? EmployeeSearchName)
         {
-            var employees = _employeeService.GetAllEmployees();
+            var employees = _employeeService.GetAllEmployees(EmployeeSearchName);
             return View(employees);
         }
         #endregion
