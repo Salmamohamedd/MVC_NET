@@ -1,12 +1,13 @@
 ﻿using AutoMapper;
 using Demo.BusinessLogic.DTOs.EmployeeDTOs;
+using Demo.BusinessLogic.Services.AttachmentService;
 using Demo.BusinessLogic.Services.Interfaces;
 using Demo.DataAccess.Data.Repositories.Interfaces;
 using Demo.DataAccess.Models.EmployeeModule;
 
 namespace Demo.BusinessLogic.Services.Classes
 {
-    public class EmployeeService(IUnitOfWork _unitOfWork, IMapper _mapper) : IEmployeeService
+    public class EmployeeService(IUnitOfWork _unitOfWork, IMapper _mapper, IAttachmentService _attachmentService) : IEmployeeService
     {
         public IEnumerable<EmployeeDto> GetAllEmployees(string? EmployeeSearchName, bool withTracking = false)
         {
@@ -34,6 +35,11 @@ namespace Demo.BusinessLogic.Services.Classes
         public int CreateEmployee(CreateEmployeeDto employeeDto)
         {
             var employee = _mapper.Map<CreateEmployeeDto, Employee>(employeeDto);
+            if (employeeDto.Image is not null)
+            {
+                string? imgName = _attachmentService.Upload(employeeDto.Image, "images");
+                employee.ImageName = imgName;
+            }
             _unitOfWork.EmployeeRepository.Add(employee);
             return _unitOfWork.SaveChanges();
         }

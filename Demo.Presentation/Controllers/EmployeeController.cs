@@ -51,6 +51,7 @@ namespace Demo.Presentation.Controllers
                         Gender = employeeViewModel.Gender,
                         PhoneNumber = employeeViewModel.PhoneNumber,
                         HiringDate = employeeViewModel.HiringDate,
+                        Image = employeeViewModel.Image
                     });
                     if (result > 0)
                     {
