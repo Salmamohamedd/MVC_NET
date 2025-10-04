@@ -31,6 +31,7 @@ namespace Demo.Presentation
                 //options.UseSqlServer(builder.Configuration["ConnectionStrings:DefaultConnectionString"]);
                 //options.UseSqlServer(builder.Configuration.GetSection("ConnectionStrings")["DefaultConnectionString"]);
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnectionString"));
+                options.UseLazyLoadingProxies();
             });
             // when you create an object from DepartmentRepositories, it will automatically
             // inject an instance of ApplicationDbContext as it's required for DepartmentRepositories constructor
@@ -47,6 +48,7 @@ namespace Demo.Presentation
             //builder.Services.AddAutoMapper(cfg => { }, typeof(MappingProfile).Assembly);
             builder.Services.AddAutoMapper(Mapping => Mapping.AddProfile(new MappingProfile()));
             builder.Services.AddScoped<IEmployeeService, EmployeeService>();
+            builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
             #endregion
 
             var app = builder.Build();
