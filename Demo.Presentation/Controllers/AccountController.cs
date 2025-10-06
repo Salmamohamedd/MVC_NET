@@ -1,16 +1,22 @@
 ﻿using Demo.DataAccess.Models.IdentityModule;
-using Demo.Presentation.ViewModels;
+using Demo.Presentation.ViewModels.Identity;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Demo.Presentation.Controllers
 {
-    public class AccountController(UserManager<ApplicationUser> _userManager) : Controller
+    //[AllowAnonymous]
+    // Account Controller inherit from controller => Account Controller is a controller ==> Inheritance
+    // Account Controller Contain/Have UserManager and SignInManager ==> Composition, Aggregation
+    public class AccountController(UserManager<ApplicationUser> _userManager, SignInManager<ApplicationUser> _signInManager) : Controller
     {
         // Register, SignIn, SignOut
+        #region Register
         [HttpGet]
-        public IActionResult Register() =>  View();
+        public IActionResult Register() => View();
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public IActionResult Register(RegisterViewModel registerViewModel)
         {
             if (!ModelState.IsValid) return View(registerViewModel);
@@ -22,7 +28,7 @@ namespace Demo.Presentation.Controllers
                 Email = registerViewModel.Email
             };
             var result = _userManager.CreateAsync(user, registerViewModel.Password).Result; // Result convert from Async to Sync
-            if(result.Succeeded)
+            if (result.Succeeded)
                 return RedirectToAction("Login");
             else
             {
@@ -32,5 +38,57 @@ namespace Demo.Presentation.Controllers
             }
 
         }
+        #endregion
+
+        #region Login
+        // Get => return form
+        [HttpGet]
+        public IActionResult Login() => View();
+
+
+        // Post => Submit form
+        [ValidateAntiForgeryToken]
+        [HttpPost]
+        public IActionResult Login(LoginViewModel loginViewModel)
+        {
+            if (!ModelState.IsValid) return View(loginViewModel);
+            // 1] Find user by email
+            // 2] check if user is not null
+            // 3] check if password true or not
+            // 4] SignIn
+            // 5] check if account is not allowed or locked
+            var user = _userManager.FindByEmailAsync(loginViewModel.Email).Result;
+            if(user is not null)
+            {
+                var flag = _userManager.CheckPasswordAsync(user, loginViewModel.Password).Result;
+                if (flag)
+                {
+                    // user with email exists and password is correct
+                    var result = _signInManager.PasswordSignInAsync(user, loginViewModel.Password, loginViewModel.RememberMe, false).Result;
+                    if (result.IsNotAllowed)
+                        ModelState.AddModelError("", "your account is not allowed");
+                    if(result.IsLockedOut)
+                        ModelState.AddModelError("", "your account is locked");
+                    if (result.Succeeded)
+                        return RedirectToAction(nameof(HomeController.Index), "Home");
+
+                }
+            }
+            ModelState.AddModelError("", "Invalid Login");
+            return View(loginViewModel);
+
+
+        }
+        #endregion
+
+        #region SignOut
+        [Authorize]
+        [HttpGet]
+        public new IActionResult SignOut()
+        {
+            _signInManager.SignOutAsync().GetAwaiter().GetResult();
+            return RedirectToAction(nameof(Login));
+        }
+        #endregion
     }
 }
