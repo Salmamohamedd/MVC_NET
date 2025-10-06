@@ -1,4 +1,5 @@
-﻿using Demo.DataAccess.Models.IdentityModule;
+﻿using Demo.BusinessLogic.Services.EmailSender;
+using Demo.DataAccess.Models.IdentityModule;
 using Demo.DataAccess.Models.Shared;
 using Demo.Presentation.ViewModels.Identity;
 using Microsoft.AspNetCore.Authorization;
@@ -11,7 +12,8 @@ namespace Demo.Presentation.Controllers
     //[AllowAnonymous]
     // Account Controller inherit from controller => Account Controller is a controller ==> Inheritance
     // Account Controller Contain/Have UserManager and SignInManager ==> Composition, Aggregation
-    public class AccountController(UserManager<ApplicationUser> _userManager, SignInManager<ApplicationUser> _signInManager) : Controller
+    public class AccountController(UserManager<ApplicationUser> _userManager,
+        SignInManager<ApplicationUser> _signInManager, IEmailSender _emailSender) : Controller
     {
         // Register, SignIn, SignOut
         #region Register
@@ -116,9 +118,48 @@ namespace Demo.Presentation.Controllers
                         Body = url// URL => Reset Password [Form] [New Password, ConfirmNewPassword]
                     };
                     // Send Email
+                    _emailSender.SendEmail(email);
+                    return RedirectToAction("CheckYourInbox");
+                }
+                else
+                {
+                    ModelState.AddModelError("", "Invalid operation, please try again");
                 }
             }
-            return RedirectToAction(nameof(ForgetPassword));
+            return View(forgetPasswordViewModel);
+        }
+        [HttpGet]
+        public IActionResult CheckYourInbox() => View();
+        #endregion
+
+        #region ResetPassword
+        [HttpGet]
+        public IActionResult ResetPassword(string email, string token)
+        {
+            TempData["email"] = email;
+            TempData["token"] = token;
+            return View();
+            // pass email, token
+        }
+        [HttpPost]
+        public IActionResult ResetPassword(ResetPasswordViewModel resetPasswordViewModel)
+        {
+            if (ModelState.IsValid)
+            {
+                var email = TempData["email"] as string;
+                var token = TempData["token"] as string;
+                var user = _userManager.FindByEmailAsync(email).Result;
+                if (user != null)
+                {
+                    var result = _userManager.ResetPasswordAsync(user, token, resetPasswordViewModel.NewPassword).Result;
+                    if(result.Succeeded)
+                        return RedirectToAction(nameof(Login));
+                    
+                }
+
+            }
+            ModelState.AddModelError("", "Invalid operation, please try again");
+            return View(resetPasswordViewModel);
         }
         #endregion
     }
