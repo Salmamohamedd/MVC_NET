@@ -49,7 +49,7 @@
                     
                     @* Render partial view *@
 
-                    <partial name="_ButtonsPartialView" model="department.DeptId"></partial>
+                    <partial name="_ButtonsPartialView" model="department.DeptId.ToString()"></partial>
 
                     <td>@* <a class="btn btn-danger" asp-controller="Department" asp-action="Delete" asp-route-id="@department.DeptId"><i class="fas fa-trash"></i>Delete</a> *@
                         <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#DeleteModal-@department.DeptId">
