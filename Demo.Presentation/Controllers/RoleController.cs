@@ -69,7 +69,7 @@ namespace Demo.Presentation.Controllers
         }
         [ValidateAntiForgeryToken]
         [HttpPost]
-        public async Task<IActionResult> Edit(string id, RoleViewModel roleViewModel)
+        public IActionResult Edit(string id, RoleViewModel roleViewModel)
         {
             if (!ModelState.IsValid) return View(roleViewModel);
             if(id != roleViewModel.Id) return BadRequest();
@@ -85,21 +85,26 @@ namespace Demo.Presentation.Controllers
                     var user = _userManager.FindByIdAsync(userRole.UserId).Result;
                     if (user is not null)
                     {
+                        var res = new IdentityResult();
                         if (userRole.IsSelected && !_userManager.IsInRoleAsync(user, role.Name).Result)
                         {
-                            var res = _userManager.AddToRoleAsync(user, role.Name).Result;
+                            res = _userManager.AddToRoleAsync(user, role.Name).Result;
                         }
 
                         else if (!userRole.IsSelected && _userManager.IsInRoleAsync(user, role.Name).Result)
                         {
-                            var res = _userManager.RemoveFromRoleAsync(user, role.Name).Result;
+                            res = _userManager.RemoveFromRoleAsync(user, role.Name).Result;
                         }
 
-                        if (result.Succeeded)
+                        if (res.Succeeded)
                             return RedirectToAction(nameof(Index));
                         message = "role cannot be updated";
                     }
                 }
+                if (result.Succeeded)
+                    return RedirectToAction(nameof(Index));
+                else
+                    message = "role cannot be updated";
             }
             catch (Exception ex)
             {
