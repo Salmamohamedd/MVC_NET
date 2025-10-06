@@ -1,10 +1,15 @@
-﻿using Demo.Presentation.ViewModels.Identity;
+﻿using Demo.DataAccess.Models.IdentityModule;
+using Demo.Presentation.ViewModels.Identity;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using System.Threading.Tasks;
 
 namespace Demo.Presentation.Controllers
 {
-    public class RoleController(RoleManager<IdentityRole> _roleManager, IWebHostEnvironment _env) : Controller
+    [Authorize(Roles = "Admin")]
+    public class RoleController(RoleManager<IdentityRole> _roleManager, IWebHostEnvironment _env,
+        UserManager<ApplicationUser> _userManager) : Controller
     {
         #region Index
         // 1] Registration => UserManager
@@ -49,14 +54,22 @@ namespace Demo.Presentation.Controllers
             if(id is null) return BadRequest();
             var role = _roleManager.FindByIdAsync(id).Result;
             if(role is null) return NotFound();
+            var users = _userManager.Users.ToList();
             return View(new RoleViewModel()
             {
                 Id = role.Id,
-                Name = role.Name
+                Name = role.Name,
+                Users = users.Select(user => new UserRoleViewModel()
+                {
+                    UserId = user.Id,
+                    UserName = user.UserName,
+                    IsSelected = _userManager.IsInRoleAsync(user, role.Name).Result
+                }).ToList()
             });
         }
+        [ValidateAntiForgeryToken]
         [HttpPost]
-        public IActionResult Edit(string id, RoleViewModel roleViewModel)
+        public async Task<IActionResult> Edit(string id, RoleViewModel roleViewModel)
         {
             if (!ModelState.IsValid) return View(roleViewModel);
             if(id != roleViewModel.Id) return BadRequest();
@@ -67,11 +80,28 @@ namespace Demo.Presentation.Controllers
                 if (role is null) return NotFound();
                 role.Name = roleViewModel.Name;
                 var result = _roleManager.UpdateAsync(role).Result;
-                if (result.Succeeded)
-                    return RedirectToAction(nameof(Index));
-                message = "role cannot be updated";
+                foreach (var userRole in roleViewModel.Users)
+                {
+                    var user = _userManager.FindByIdAsync(userRole.UserId).Result;
+                    if (user is not null)
+                    {
+                        if (userRole.IsSelected && !_userManager.IsInRoleAsync(user, role.Name).Result)
+                        {
+                            var res = _userManager.AddToRoleAsync(user, role.Name).Result;
+                        }
+
+                        else if (!userRole.IsSelected && _userManager.IsInRoleAsync(user, role.Name).Result)
+                        {
+                            var res = _userManager.RemoveFromRoleAsync(user, role.Name).Result;
+                        }
+
+                        if (result.Succeeded)
+                            return RedirectToAction(nameof(Index));
+                        message = "role cannot be updated";
+                    }
+                }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 message = _env.IsDevelopment() ? ex.Message : "error while updating role";
 

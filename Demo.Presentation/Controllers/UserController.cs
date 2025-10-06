@@ -1,10 +1,12 @@
 ﻿using Demo.DataAccess.Models.IdentityModule;
 using Demo.Presentation.ViewModels.Identity;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Demo.Presentation.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class UserController(UserManager<ApplicationUser> _userManager, IWebHostEnvironment _env) : Controller
     {
         // Services -> Services [UserManager]
