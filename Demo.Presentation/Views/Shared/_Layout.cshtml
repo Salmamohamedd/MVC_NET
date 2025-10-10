@@ -8,44 +8,88 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Demo.Presentation.styles.css" asp-append-version="true" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Flowbite CSS -->
+    @*<link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet" />*@
+
+    <!-- (Optional) Flowbite JS for toggles -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
+
 </head>
 <body>
+
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Demo.Presentation</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
+        <nav class="bg-gray-900 border-b border-gray-700">
+            <div class="max-w-screen-xl mx-auto flex items-center justify-between p-4">
+
+                <!-- Logo -->
+                <a asp-area="" asp-controller="Home" asp-action="Index" class="flex items-center space-x-3">
+                    <img height="80" width="80" src="~/files/images/logo.png" alt="Demo Logo" class="h-10 w-10 rounded-full" />
+                    <span class="text-white text-xl font-semibold">MVC App</span>
+                </a>
+
+                <!-- Mobile Menu Button -->
+                <button data-collapse-toggle="navbar-default" type="button"
+                        class="inline-flex items-center p-2 w-10 h-10 justify-center text-gray-400 rounded-lg md:hidden hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-gray-600"
+                        aria-controls="navbar-default" aria-expanded="false">
+                    <span class="sr-only">Open main menu</span>
+                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 14"
+                         aria-hidden="true">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M1 1h15M1 7h15M1 13h15" />
+                    </svg>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Department" asp-action="Index">Departments</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Employee" asp-action="Index">Employees</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="User" asp-action="Index">Users</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Role" asp-action="Index">Roles</a>
-                        </li>
-                        <li class="nav-item ms-auto">
-                            <a class="nav-link text-danger" asp-area="" asp-controller="Account" asp-action="SignOut">SignOut</a>
-                        </li>
-                    </ul>
+
+                <!-- Menu Items -->
+                <div class="hidden md:flex space-x-8 items-center" id="navbar-default">
+                    @{
+                        var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+                    }
+
+                    <li>
+                        @*<a asp-area="" asp-controller="Home" asp-action="Index" class="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent">Home</a>*@
+                        <a asp-controller="Home" asp-action="Index"
+                           class="@(currentController == "Home" ? "text-blue-400 font-semibold" : "text-white hover:text-blue-400")">
+                            Home
+                        </a>
+                    </li>
+                    
+                    <li>
+                        <a asp-controller="Department" asp-action="Index"
+                           class="@(currentController == "Department" ? "text-blue-400 font-semibold" : "text-white hover:text-blue-400")">
+                            Departments
+                        </a>                    
+                    </li>
+
+                    <li>
+                        <a asp-controller="Employee" asp-action="Index"
+                           class="@(currentController == "Employee" ? "text-blue-400 font-semibold" : "text-white hover:text-blue-400")">
+                            Employees
+                        </a>                    </li>
+                    <li>
+                        <a asp-controller="User" asp-action="Index"
+                           class="@(currentController == "User" ? "text-blue-400 font-semibold" : "text-white hover:text-blue-400")">
+                            Users
+                        </a>                    </li>
+                    <li>
+                        <a asp-controller="Role" asp-action="Index"
+                           class="@(currentController == "Role" ? "text-blue-400 font-semibold" : "text-white hover:text-blue-400")">
+                            Roles
+                        </a>                    </li>
+                    <li class="md:ml-auto">
+                        <a asp-area="" asp-controller="Account" asp-action="SignOut" class="block py-2 px-3 text-red-600 rounded hover:bg-gray-100 md:hover:bg-transparent md:p-0 dark:text-red-400 md:dark:hover:text-red-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent">Sign Out</a>
+                    </li>
                 </div>
+
             </div>
         </nav>
     </header>
+    
+
+
+
     <div class="container">
         <main role="main" class="pb-3">
             @RenderBody()

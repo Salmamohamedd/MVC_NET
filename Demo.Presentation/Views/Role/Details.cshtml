@@ -3,7 +3,7 @@
     ViewData["Title"] = "Details";
 }
 
-<h1 class="my-5 w-75">Role Details</h1>
+<h1 class="mb-4 text-4xl font-extrabold leading-none tracking-tight text-black md:text-5xl lg:text-6xl dark:text-white">Role <span class="underline underline-offset-3 decoration-8 decoration-blue-400 dark:decoration-blue-600">@Model.Name </span> Details</h1>
 <br />
 <br />
 <ul class="nav nav-tabs" id="roleTabs" role="tablist">
@@ -28,7 +28,7 @@
         </div>
     </div>
     <div class="mt-4">
-        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-success">Edit</a> 
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-success">Edit</a>
         <a asp-action="Index" class="btn btn-outline-dark">Back To list</a>
     </div>
 </div>

@@ -4,74 +4,103 @@
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<h1>All Roles</h1>
+<h1 class="mb-4 text-3xl font-extrabold text-gray-900 dark:text-white md:text-5xl lg:text-6xl"><span class="text-transparent bg-clip-text bg-gradient-to-r to-emerald-600 from-sky-400">All Roles</span></h1>
+
 <br />
 <br />
-<a class="btn btn-primary" asp-controller="Role" asp-action="Create">Create Role</a>
+<a asp-controller="Role" asp-action="Create"
+   class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 inline-flex items-center gap-2">
+    <i class="fas fa-plus"></i> Create New Role
+</a>
 <br />
-<div class="m-2">
-    <form class="row offset-2" asp-action="Index" method="get">
-        <div class="col-8">
-            <input class="form-control" type="text" name="SearchValue" placeholder="Search by role name" />
+<div class="flex justify-center my-6 ">
+    <form asp-action="Index" method="get" class="flex w-full max-w-2xl items-center gap-2 bg-white dark:bg-gray-600 p-3 rounded-lg shadow-md">
+        <!-- Search Input -->
+        <div class="relative flex-grow">
+            <span class="absolute inset-y-0 left-3 flex items-center text-gray-400">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                     stroke-width="2" stroke="currentColor" class="w-5 h-5">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18.5a7.5 7.5 0 006.15-3.85z" />
+                </svg>
+            </span>
+            <input type="text"
+                   name="SearchValue"
+                   placeholder="Search role by name..."
+                   class="pl-10 pr-4 py-2 w-full text-sm text-gray-900 bg-gray-5 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-800 dark:border-gray-600 dark:text-white dark:placeholder-gray-400 dark:focus:ring-blue-500 dark:focus:border-blue-500 transition-all duration-200" />
         </div>
-        <div class="col-4">
-            <input type="submit" class="btn btn-outline-dark" value="Search" />
-        </div>
+
+        <!-- Submit Button -->
+        <button type="submit"
+                class="inline-flex items-center gap-2 px-5 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 focus:ring-4 focus:ring-blue-300 dark:bg-blue-500 dark:hover:bg-blue-600 dark:focus:ring-blue-800 transition-all duration-200">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                 stroke-width="2" stroke="currentColor" class="w-5 h-5">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18.5a7.5 7.5 0 006.15-3.85z" />
+            </svg>
+            Search
+        </button>
     </form>
 </div>
 @if (Model.Count() > 0)
 {
-    <table class="table table-striped table-hover mt-3">
-        <thead class="text-center">
-            <tr>
-                <th>@Html.DisplayNameFor(r => r.Id)</th>
-                <th>@Html.DisplayNameFor(r => r.Name)</th>
-                <th>Details </th>
-                <th>Update</th>
-                <th>Delete</th>
-            </tr>
-        </thead>
-        <tbody class="text-center">
-            @foreach (var role in Model)
-            {
+    <div class="relative overflow-x-auto shadow-md sm:rounded-lg mt-6 mb-5">
+        <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-100 dark:bg-gray-700 dark:text-gray-300 right-0">
                 <tr>
-                    <td>@Html.DisplayFor(u => role.Id)</td>
-                    <td>@Html.DisplayFor(u => role.Name)</td>
-                    <partial name="_ButtonsPartialView" model="@role.Id" />
-                    <td>
-                        <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal-@role.Id">
-                            <i class="fas fa-trash"></i> Delete
-                        </button>
-                        <!-- Delete Modal -->
-                        <div class="modal fade" id="deleteModal-@role.Id" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-                            <div class="modal-dialog">
-                                <div class="modal-content">
-                                    <div class="modal-header">
-                                        <h1 class="modal-title fs-5" id="exampleModalLabel">Delete Role</h1>
-                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                    </div>
-                                    <div class="modal-body">
-                                        Are You Sure to Delete this Role With Name : @role.Name?
-                                    </div>
-                                    <div class="modal-footer">
-                                        <form method="post" asp-action="Delete" asp-controller="Role" asp-route-id="@role.Id" class="mt-4">
-                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                                            <input type="submit" value="Delete" class="btn btn-danger" />
-                                        </form>
+                    <th scope="col" class="px-6 py-3">@Html.DisplayNameFor(r => r.Id)</th>
+                    <th scope="col" class="px-6 py-3">@Html.DisplayNameFor(r => r.Name)</th>
+                    <th scope="col" colspan="3" class="px-6 py-3 text-center font-semibold">Actions</th>
+
+                </tr>
+            </thead>
+            <tbody class="text-center">
+                @foreach (var role in Model)
+                {
+                    <tr class="bg-gray-100 border-b dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600">
+                    <td class="px-6 py-4">@Html.DisplayFor(u => role.Id)</td>
+                        <td class="px-6 py-4">@Html.DisplayFor(u => role.Name)</td>
+                        <partial name="_ButtonsPartialView" model="@role.Id" />
+                        <td class="px-6 py-4 text-center">
+                            <button type="button"
+                                    class="text-white bg-red-600 hover:bg-red-700 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-3 py-2 text-center inline-flex items-center dark:bg-red-500 dark:hover:bg-red-600 dark:focus:ring-red-800"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#deleteModal-@role.Id">
+                                <i class="fas fa-trash mr-1"></i> Delete
+                            </button>
+
+                            <!-- Bootstrap Delete Confirmation Modal -->
+                            <div class="modal fade" id="deleteModal-@role.Id" tabindex="-1"
+                                 aria-labelledby="deleteModalLabel-@role.Id" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content dark:bg-gray-900 dark:text-gray-200">
+                                        <div class="modal-header">
+                                            <h1 class="modal-title fs-5" id="deleteModalLabel-@role.Id">Delete Department</h1>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            Are you sure you want to delete <strong>@role.Name</strong>?
+                                        </div>
+                                        <div class="modal-footer">
+                                            <form asp-action="Delete" asp-controller="Role" asp-route-id="@role.Id" method="post">
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                                <button type="submit" class="btn btn-danger">Confirm Delete</button>
+                                            </form>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                    </td>
-                </tr>
+                        </td>
+                    </tr>
 
-            }
-        </tbody>
-    </table>
+                }
+            </tbody>
+        </table>
+</div>
 }
 else
 {
-    <div class="alert alert-info mt-3">
-        <h2>No Roles Found !!</h2>
-    </div>
+<div class="alert alert-info mt-3">
+    <h2>No Roles Found !!</h2>
+</div>
 }

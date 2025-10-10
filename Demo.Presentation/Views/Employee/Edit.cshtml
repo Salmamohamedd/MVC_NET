@@ -3,9 +3,11 @@
     ViewData["Title"] = "Edit";
 }
 
-<div class="row justify-content-center align-content-center mt-3">
-    <h1 class="col-8 my-4">Edit Employee</h1>
-    <form method="post" asp-controller="Employee" asp-action="Edit" class="row col-8">
+<div class="row justify-content-center align-content-center mt-3 mb-5">
+    <br />
+    <h1 class="mb-4 text-4xl font-extrabold leading-none tracking-tight text-black md:text-5xl lg:text-6xl dark:text-white">Edit Employee<span class="underline underline-offset-3 decoration-8 decoration-blue-400 dark:decoration-blue-600"> @Model.Name</span></h1>
+    <br />
+    <form method="post" asp-controller="Employee" asp-action="Edit" class="row col-8" enctype="multipart/form-data">
         <div asp-validation-summary="ModelOnly"></div>
         @* Partial view*@
         <partial name="PartialViews/_CreateEditPartialView" model="Model"></partial>

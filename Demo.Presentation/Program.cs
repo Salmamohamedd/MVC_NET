@@ -42,7 +42,10 @@ namespace Demo.Presentation
             // when you create an object from ApplicationDbContext, it will automatically
             // inject options configured in AddDbContext method
             // add ConnectionString in appsettings.json and read it here using Configuration API
-
+            builder.Services.ConfigureApplicationCookie(config =>
+             {
+                 config.AccessDeniedPath = "/Home/Error";
+             });
             builder.Services.AddScoped<IDepartmentRepository, DepartmentRepository>();
             // when CLR is asked to create an object from IDepartmentRepository
             // it will create an object from DepartmentRepository and inject it
@@ -58,6 +61,7 @@ namespace Demo.Presentation
             builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
                 .AddEntityFrameworkStores<ApplicationDbContext>()
                 .AddDefaultTokenProviders();
+            
             #endregion
 
             var app = builder.Build();

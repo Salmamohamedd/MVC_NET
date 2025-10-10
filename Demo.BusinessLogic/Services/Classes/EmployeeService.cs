@@ -46,7 +46,16 @@ namespace Demo.BusinessLogic.Services.Classes
 
         public int UpdateEmployee(UpdatedEmployeeDto employeeDto)
         {
-            _unitOfWork.EmployeeRepository.Update(_mapper.Map<UpdatedEmployeeDto, Employee>(employeeDto));
+            var employee = _mapper.Map<UpdatedEmployeeDto, Employee>(employeeDto);
+            if (employeeDto.Image is not null)
+            {
+                var folderPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "files", "images");
+                var filePath = Path.Combine(folderPath, employee.ImageName);
+                _attachmentService.Delete(filePath);
+                string? imgName = _attachmentService.Upload(employeeDto.Image, "images");
+                employee.ImageName = imgName;
+            }
+            _unitOfWork.EmployeeRepository.Update(employee);
             return _unitOfWork.SaveChanges();
         }
 
