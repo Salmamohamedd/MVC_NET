@@ -3,10 +3,13 @@ using Demo.BusinessLogic.DTOs.DepartmentDTOs;
 using Demo.BusinessLogic.Services.Classes;
 using Demo.BusinessLogic.Services.Interfaces;
 using Demo.Presentation.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Demo.Presentation.Controllers
 {
+    //[AllowAnonymous]
+    [Authorize] // anyone that's authenticated is autorized
     public class DepartmentController(IDepartmentService _departmentService,
         IWebHostEnvironment _env, ILogger<DepartmentController> _logger) : Controller
     {
