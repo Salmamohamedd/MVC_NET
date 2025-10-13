@@ -72,6 +72,7 @@ namespace Demo.Presentation.Controllers
                 Roles = _userManager.GetRolesAsync(user).Result
             });
         }
+        [ValidateAntiForgeryToken]
         [HttpPost]
         public IActionResult Edit(UserViewModel userViewModel, string id)
         {
@@ -101,6 +102,7 @@ namespace Demo.Presentation.Controllers
         #endregion
 
         #region Delete
+        [ValidateAntiForgeryToken]
         [HttpPost]
         public IActionResult Delete(string id)
         {

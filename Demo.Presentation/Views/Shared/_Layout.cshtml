@@ -55,29 +55,32 @@
                             Home
                         </a>
                     </li>
-                    
+
                     <li>
                         <a asp-controller="Department" asp-action="Index"
                            class="@(currentController == "Department" ? "text-blue-400 font-semibold" : "text-white hover:text-blue-400")">
                             Departments
-                        </a>                    
+                        </a>
                     </li>
 
                     <li>
                         <a asp-controller="Employee" asp-action="Index"
                            class="@(currentController == "Employee" ? "text-blue-400 font-semibold" : "text-white hover:text-blue-400")">
                             Employees
-                        </a>                    </li>
+                        </a>
+                    </li>
                     <li>
                         <a asp-controller="User" asp-action="Index"
                            class="@(currentController == "User" ? "text-blue-400 font-semibold" : "text-white hover:text-blue-400")">
                             Users
-                        </a>                    </li>
+                        </a>
+                    </li>
                     <li>
                         <a asp-controller="Role" asp-action="Index"
                            class="@(currentController == "Role" ? "text-blue-400 font-semibold" : "text-white hover:text-blue-400")">
                             Roles
-                        </a>                    </li>
+                        </a>
+                    </li>
                     <li class="md:ml-auto">
                         <a asp-area="" asp-controller="Account" asp-action="SignOut" class="block py-2 px-3 text-red-600 rounded hover:bg-gray-100 md:hover:bg-transparent md:p-0 dark:text-red-400 md:dark:hover:text-red-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent">Sign Out</a>
                     </li>

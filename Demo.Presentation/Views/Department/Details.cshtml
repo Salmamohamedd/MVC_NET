@@ -1,11 +1,10 @@
-﻿@using Demo.BusinessLogic.DTOs.DepartmentDTOs
-@model DepartmentDetailsDto
+﻿@model DepartmentDetailsDto
 @{
     ViewData["Title"] = "Details";
 }
 
 <br />
-<h2 class="text-4xl font-extrabold text-black ml-10">Department @Model.Name Details</h2>
+<h1 class="mb-4 text-4xl font-extrabold leading-none tracking-tight text-black md:text-5xl lg:text-6xl dark:text-white">Department<span class="underline underline-offset-3 decoration-8 decoration-blue-400 dark:decoration-blue-600"> @Model.Name </span> Details</h1>
 <br />
 
 <ul class="nav nav-tabs" id="departmentTabs" role="tablist">

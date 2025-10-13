@@ -1,9 +1,11 @@
 ﻿using Demo.BusinessLogic.DTOs;
 using Demo.BusinessLogic.DTOs.DepartmentDTOs;
 using Demo.BusinessLogic.Services.Classes;
+using Demo.BusinessLogic.Services.EncryptionService;
 using Demo.BusinessLogic.Services.Interfaces;
 using Demo.Presentation.ViewModels;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Demo.Presentation.Controllers
@@ -11,7 +13,7 @@ namespace Demo.Presentation.Controllers
     //[AllowAnonymous]
     [Authorize] // anyone that's authenticated is autorized
     public class DepartmentController(IDepartmentService _departmentService,
-        IWebHostEnvironment _env, ILogger<DepartmentController> _logger) : Controller
+        IWebHostEnvironment _env, ILogger<DepartmentController> _logger, IUrlProtectorService _protector) : Controller
     {
         // BaseUrl / Department / Index
         #region Index
@@ -24,7 +26,7 @@ namespace Demo.Presentation.Controllers
         // ViewData [Safe] => compile time => .NET 3.5
         // ViewBag [Unsafe] => runtime => .NET 4.0 => dynamic
         [HttpGet]
-        public IActionResult Index()
+        public IActionResult Index(string? departmentSearchName)
         {
             //ViewData["Message"] = "Hello from view data"; // key is string and value is object
             //ViewBag.Message01 = "Hello from view bag";
@@ -37,7 +39,7 @@ namespace Demo.Presentation.Controllers
             {
                 Name = "Test"
             };
-            var departments = _departmentService.GetAllDepartments();
+            var departments = _departmentService.GetAllDepartments(departmentSearchName);
             return View(departments);
         }
         #endregion
@@ -91,58 +93,80 @@ namespace Demo.Presentation.Controllers
 
         #region Details
         [HttpGet]
-        public IActionResult Details(int? id)
+        public IActionResult Details(string? id)
         {
-            if(!id.HasValue)
+            if (string.IsNullOrEmpty(id))
             {
                 return BadRequest(); // 400
             }
-            var department = _departmentService.GetDepartmentById(id.Value);
-            if (department is null)
+            try
             {
-                return NotFound(); // 404
+                var decryptedId = _protector.Unprotect(id);
+                var department = _departmentService.GetDepartmentById(int.Parse(decryptedId));
+                if (department is null)
+                {
+                    return NotFound(); // 404
+                }
+                return View(department);
             }
-            return View(department);
+            catch (Exception ex)
+            {
+
+                return BadRequest();
+            }
         }
         #endregion
 
         #region Edit
         [HttpGet]
-        public IActionResult Edit(int? id)
+        public IActionResult Edit(string? id)
         {
-            if (!id.HasValue)
+            if (string.IsNullOrEmpty(id))
             {
                 return BadRequest(); // 400
             }
-            var department = _departmentService.GetDepartmentById(id.Value);
-            if (department is null)
+            try
             {
-                return NotFound(); // 404
+                var decryptedId = _protector.Unprotect(id);
+                var department = _departmentService.GetDepartmentById(int.Parse(decryptedId));
+                if (department is null)
+                {
+                    return NotFound(); // 404
+                }
+                var departmentVM = new DepartmentViewModel
+                {
+                    Code = department.Code,
+                    Name = department.Name,
+                    Description = department.Description,
+                    CreatedOn = department.CreatedOn.HasValue ? department.CreatedOn.Value : default
+                };
+                return View(departmentVM);
             }
-            var departmentVM = new DepartmentViewModel
+            catch (Exception ex)
             {
-                Code = department.Code,
-                Name = department.Name,
-                Description = department.Description,
-                CreatedOn = department.CreatedOn.HasValue ? department.CreatedOn.Value : default
-            };
-            return View(departmentVM);
+
+                return BadRequest();
+            }
             //return View(department);
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
 
-        public IActionResult Edit([FromRoute] int? id, DepartmentViewModel departmentVM)
+        public IActionResult Edit([FromRoute] string? id, DepartmentViewModel departmentVM)
         {
             if (ModelState.IsValid)
             {
                 try
                 {
-                    if (!id.HasValue) return BadRequest();
+                    if (string.IsNullOrEmpty(id))
+                    {
+                        return BadRequest(); // 400
+                    }
+                    var decryptedId = _protector.Unprotect(id);
                     var updatedDeptDto = new UpdateDepartmentDto()
                     {
-                        Id = id.Value,
+                        Id = int.Parse(decryptedId),
                         Code = departmentVM.Code,
                         Description = departmentVM.Description,
                         Name = departmentVM.Name,
@@ -165,7 +189,7 @@ namespace Demo.Presentation.Controllers
                     else
                     {
                         _logger.LogError($"Department cannot be updated because : {ex}");
-                        return View("ErrorView", ex);
+                        return View("Error", ex);
                     }
                 }
             }

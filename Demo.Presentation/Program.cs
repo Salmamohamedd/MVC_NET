@@ -2,11 +2,13 @@ using Demo.BusinessLogic.Mappings;
 using Demo.BusinessLogic.Services.AttachmentService;
 using Demo.BusinessLogic.Services.Classes;
 using Demo.BusinessLogic.Services.EmailSender;
+using Demo.BusinessLogic.Services.EncryptionService;
 using Demo.BusinessLogic.Services.Interfaces;
 using Demo.DataAccess.Data.Contexts;
 using Demo.DataAccess.Data.Repositories.Classes;
 using Demo.DataAccess.Data.Repositories.Interfaces;
 using Demo.DataAccess.Models.IdentityModule;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -44,7 +46,7 @@ namespace Demo.Presentation
             // add ConnectionString in appsettings.json and read it here using Configuration API
             builder.Services.ConfigureApplicationCookie(config =>
              {
-                 config.AccessDeniedPath = "/Home/Error";
+                 config.AccessDeniedPath = $"/Error/{401}";
              });
             builder.Services.AddScoped<IDepartmentRepository, DepartmentRepository>();
             // when CLR is asked to create an object from IDepartmentRepository
@@ -52,6 +54,8 @@ namespace Demo.Presentation
 
             builder.Services.AddScoped<IDepartmentService, DepartmentService>();
             builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
+            builder.Services.AddSingleton<IUrlProtectorService, UrlProtectorService>();
+
             //builder.Services.AddAutoMapper(cfg => { }, typeof(MappingProfile).Assembly);
             builder.Services.AddAutoMapper(Mapping => Mapping.AddProfile(new MappingProfile()));
             builder.Services.AddScoped<IEmployeeService, EmployeeService>();
@@ -61,7 +65,7 @@ namespace Demo.Presentation
             builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
                 .AddEntityFrameworkStores<ApplicationDbContext>()
                 .AddDefaultTokenProviders();
-            
+
             #endregion
 
             var app = builder.Build();
@@ -72,6 +76,12 @@ namespace Demo.Presentation
                 app.UseExceptionHandler("/Home/Error");
                 // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
                 app.UseHsts(); // Middleware that makes sure all requests are secure in the deployment environment (HTTPS)
+            }
+            else
+            {
+                // Re-executes the request with the error code parameter for custom error handling
+                app.UseStatusCodePagesWithReExecute("/Error/{0}");
+                //app.UseStatusCodePagesWithRedirects("/Error/{0}");
             }
 
             app.UseHttpsRedirection();

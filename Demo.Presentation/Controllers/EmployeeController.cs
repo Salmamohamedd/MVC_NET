@@ -1,6 +1,7 @@
 ﻿using Demo.BusinessLogic.DTOs.DepartmentDTOs;
 using Demo.BusinessLogic.DTOs.EmployeeDTOs;
 using Demo.BusinessLogic.Services.Classes;
+using Demo.BusinessLogic.Services.EncryptionService;
 using Demo.BusinessLogic.Services.Interfaces;
 using Demo.DataAccess.Models.EmployeeModule;
 using Demo.DataAccess.Models.Shared;
@@ -12,7 +13,7 @@ namespace Demo.Presentation.Controllers
 {
     [Authorize]
     public class EmployeeController(IEmployeeService _employeeService, IWebHostEnvironment _env,
-        ILogger<EmployeeController> _logger) : Controller
+        ILogger<EmployeeController> _logger, IUrlProtectorService _protector) : Controller
     {
         // Master Action
         // BaseUrl/Employee/Index => send data from controller to view
@@ -83,57 +84,86 @@ namespace Demo.Presentation.Controllers
 
         #region Details
         [HttpGet]
-        public IActionResult Details(int? id)
+        public IActionResult Details(string? id)
         {
-            if(!id.HasValue) return BadRequest();
-            var employee = _employeeService.GetEmployeeById(id.Value);
-            if (employee is null)
+             if (string.IsNullOrEmpty(id))
+                {
+                    return BadRequest(); // 400
+                }
+            try
             {
-                return NotFound();
+
+                var decryptedId = _protector.Unprotect(id);
+                var employee = _employeeService.GetEmployeeById(int.Parse(decryptedId));
+                if (employee is null)
+                {
+                    return NotFound();
+                }
+                return View(employee);
             }
-            return View(employee);
+            catch (Exception ex)
+            {
+
+                return BadRequest();
+            }
         }
         #endregion
 
         #region Edit
         [HttpGet]
-        public IActionResult Edit(int? id)
+        public IActionResult Edit(string? id)
         {
-            if (!id.HasValue) return BadRequest();
-            var employee = _employeeService.GetEmployeeById(id.Value);
-            if (employee is null)
+            if (string.IsNullOrEmpty(id))
             {
-                return NotFound();
+                return BadRequest(); // 400
             }
-            var employeeViewModel = new EmployeeViewModel() // DepartmentId
+            try
             {
-                Name = employee.Name,
-                Age = employee.Age,
-                Address = employee.Address,
-                Salary = employee.Salary,
-                IsActive = employee.IsActive,
-                Email = employee.Email,
-                PhoneNumber = employee.PhoneNumber,
-                HiringDate = employee.HiringDate,
-                Gender = Enum.Parse<Gender>(employee.Gender),
-                EmployeeType = Enum.Parse<EmployeeType>(employee.EmployeeType),  
-                DepartmentId = employee.DepartmentId,
-            };
-            return View(employeeViewModel);
+                var decryptedId = _protector.Unprotect(id);
+                var employee = _employeeService.GetEmployeeById(int.Parse(decryptedId));
+                if (employee is null)
+                {
+                    return NotFound();
+                }
+                var employeeViewModel = new EmployeeViewModel() // DepartmentId
+                {
+                    Name = employee.Name,
+                    Age = employee.Age,
+                    Address = employee.Address,
+                    Salary = employee.Salary,
+                    IsActive = employee.IsActive,
+                    Email = employee.Email,
+                    PhoneNumber = employee.PhoneNumber,
+                    HiringDate = employee.HiringDate,
+                    Gender = Enum.Parse<Gender>(employee.Gender),
+                    EmployeeType = Enum.Parse<EmployeeType>(employee.EmployeeType),
+                    DepartmentId = employee.DepartmentId,
+                };
+                return View(employeeViewModel);
+            }
+            catch (Exception ex)
+            {
+
+                return BadRequest();
+            }
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Edit([FromRoute] int? id, EmployeeViewModel employeeViewModel)
+        public IActionResult Edit([FromRoute] string? id, EmployeeViewModel employeeViewModel)
         {
-            if (!id.HasValue) return BadRequest();
-            if(!ModelState.IsValid) return View(employeeViewModel);
+            if (!ModelState.IsValid) return View(employeeViewModel);
 
             try
             {
+                if (string.IsNullOrEmpty(id))
+                {
+                    return BadRequest(); // 400
+                }
+                var decryptedId = _protector.Unprotect(id);
                 int result = _employeeService.UpdateEmployee(new UpdatedEmployeeDto()
                 {
-                    Id = id.Value,
+                    Id = int.Parse(decryptedId),
                     Name = employeeViewModel.Name,
                     Age = employeeViewModel.Age,
                     Address = employeeViewModel.Address,

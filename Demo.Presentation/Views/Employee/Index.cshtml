@@ -95,10 +95,17 @@
                             <i class="fa @(employee.IsActive ? "fa-circle-check text-green-500" : "fa-circle-xmark text-red-500") text-lg"></i>
                         </td>
                         <td class="px-6 py-3">@employee.Gender</td>
+                        @{var encryptedId = @ViewContext.HttpContext.RequestServices
+                            .GetRequiredService
+                            <IDataProtectionProvider>
+                            ()
+                            .CreateProtector("Controller.Ids")
+                            .Protect(employee.Id.ToString());
+                        }
 
                         <!-- Details Button -->
                         <td class="px-6 py-3">
-                            <a asp-controller="Employee" asp-action="Details" asp-route-id="@employee.Id"
+                            <a asp-controller="Employee" asp-action="Details" asp-route-id="@encryptedId"
                                class="inline-flex items-center px-3 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 focus:ring-4 focus:ring-blue-300 dark:bg-blue-500 dark:hover:bg-blue-600 dark:focus:ring-blue-800 transition">
                                 <i class="fa-solid fa-eye mr-1"></i> Details
                             </a>
@@ -106,7 +113,7 @@
 
                         <!-- Update Button -->
                         <td class="px-6 py-3">
-                            <a asp-controller="Employee" asp-action="Edit" asp-route-id="@employee.Id"
+                            <a asp-controller="Employee" asp-action="Edit" asp-route-id="@encryptedId"
                                class="inline-flex items-center px-3 py-2 text-sm font-medium text-white bg-green-600 rounded-lg hover:bg-green-700 focus:ring-4 focus:ring-green-300 dark:bg-green-500 dark:hover:bg-green-600 dark:focus:ring-green-800 transition">
                                 <i class="fa-solid fa-pen-to-square mr-1"></i> Edit
                             </a>

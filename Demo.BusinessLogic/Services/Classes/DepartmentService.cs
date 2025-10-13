@@ -1,7 +1,10 @@
-﻿using Demo.DataAccess.Data.Repositories.Interfaces;
+﻿using Demo.BusinessLogic.DTOs.DepartmentDTOs;
+using Demo.BusinessLogic.DTOs.EmployeeDTOs;
 using Demo.BusinessLogic.Factories;
 using Demo.BusinessLogic.Services.Interfaces;
-using Demo.BusinessLogic.DTOs.DepartmentDTOs;
+using Demo.DataAccess.Data.Repositories.Interfaces;
+using Demo.DataAccess.Models.DepartmentModule;
+using Demo.DataAccess.Models.EmployeeModule;
 
 namespace Demo.BusinessLogic.Services.Classes
 {
@@ -9,10 +12,18 @@ namespace Demo.BusinessLogic.Services.Classes
     {
 
         // GET ALL => Id, Code, Name, Description, CreatedOn [Date Part only]
-        public IEnumerable<DepartmentDto> GetAllDepartments()
+        public IEnumerable<DepartmentDto> GetAllDepartments(string? DepartmentSearchName, bool withTracking = false)
         {
-            // Get all departments from repository
-            var departments = _unitOfWork.DepartmentRepository.GetAll(withTracking: false);
+            IEnumerable<Department> departments;
+            if (!String.IsNullOrEmpty(DepartmentSearchName))
+            {
+                departments = _unitOfWork.DepartmentRepository.GetAll(e => e.Name.ToLower().Contains(DepartmentSearchName.ToLower()));
+            }
+            else
+            {
+                departments = _unitOfWork.DepartmentRepository.GetAll(withTracking);
+            }
+
             // Map Department to DepartmentDto
             return departments.Select(d => d.ToDepartmentDto());
         }

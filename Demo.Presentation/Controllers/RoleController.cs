@@ -116,6 +116,7 @@ namespace Demo.Presentation.Controllers
         #endregion
 
         #region Delete
+        [ValidateAntiForgeryToken]
         [HttpPost]
         public IActionResult Delete(string id)
         {
@@ -142,6 +143,8 @@ namespace Demo.Presentation.Controllers
         #region Create
         [HttpGet]
         public IActionResult Create() => View();
+
+        [ValidateAntiForgeryToken]
         [HttpPost]
         public IActionResult Create(RoleViewModel roleViewModel)
         {

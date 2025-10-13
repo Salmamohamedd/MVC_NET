@@ -30,7 +30,35 @@
     <i class="fas fa-plus"></i> Create New Department
 </a>
 
+<div class="flex justify-center my-6 ">
+    <form asp-action="Index" method="get" class="flex w-full max-w-2xl items-center gap-2 bg-white dark:bg-gray-600 p-3 rounded-lg shadow-md">
+        <!-- Search Input -->
+        <div class="relative flex-grow">
+            <span class="absolute inset-y-0 left-3 flex items-center text-gray-400">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                     stroke-width="2" stroke="currentColor" class="w-5 h-5">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18.5a7.5 7.5 0 006.15-3.85z" />
+                </svg>
+            </span>
+            <input type="text"
+                   name="departmentSearchName"
+                   placeholder="Search department by name..."
+                   class="pl-10 pr-4 py-2 w-full text-sm text-gray-900 bg-gray-5 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-800 dark:border-gray-600 dark:text-white dark:placeholder-gray-400 dark:focus:ring-blue-500 dark:focus:border-blue-500 transition-all duration-200" />
+        </div>
 
+        <!-- Submit Button -->
+        <button type="submit"
+                class="inline-flex items-center gap-2 px-5 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 focus:ring-4 focus:ring-blue-300 dark:bg-blue-500 dark:hover:bg-blue-600 dark:focus:ring-blue-800 transition-all duration-200">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                 stroke-width="2" stroke="currentColor" class="w-5 h-5">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18.5a7.5 7.5 0 006.15-3.85z" />
+            </svg>
+            Search
+        </button>
+    </form>
+</div>
 
 @if (Model.Any())
 {
@@ -56,8 +84,17 @@
                         <td class="px-6 py-4">@department.Description</td>
                         <td class="px-6 py-4">@department.DateOfCreation.ToString("yyyy-MM-dd")</td>
 
+                        @{var encryptedId = @ViewContext.HttpContext.RequestServices
+                            .GetRequiredService
+                        <IDataProtectionProvider>
+                            ()
+                            .CreateProtector("Controller.Ids")
+                            .Protect(department.DeptId.ToString());
+                        }
+
                         <!-- Buttons Partial View -->
-                        <partial name="_ButtonsPartialView" model="department.DeptId.ToString()" />
+                        @*<partial name="_ButtonsPartialView" model="department.DeptId.ToString()" />*@
+                        <partial name="_ButtonsPartialView" model="encryptedId" />
 
                         <!-- Delete Button with Modal -->
                         <td class="px-6 py-4 text-center">
@@ -91,7 +128,7 @@
                             </div>
                         </td>
 
-                    </tr>
+</tr>
                 }
             </tbody>
         </table>

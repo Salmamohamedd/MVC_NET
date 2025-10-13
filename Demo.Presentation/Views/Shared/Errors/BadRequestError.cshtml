@@ -1,0 +1,17 @@
+﻿@{
+    Layout = "_Layout";
+    ViewBag.Title = "400 - Bad Request Error";
+}
+<div class="container mt-5">
+    <div class="card border-dark shadow">
+        <div class="card-header bg-dark text-white">
+            <h1 class="card-title mb-0">Oops! Bad Request</h1>
+        </div>
+        <div class="card-body">
+            <p class="card-text lead">Your request could not be processed because it appears to be invalid.</p>
+            <hr>
+            <p>Try refreshing the page or checking your URL/form data.</p>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Back to Home</a>
+        </div>
+    </div>
+</div>

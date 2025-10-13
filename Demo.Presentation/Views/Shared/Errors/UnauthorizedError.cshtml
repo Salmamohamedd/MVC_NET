@@ -1,0 +1,17 @@
+﻿@{
+    Layout = "_Layout";
+    ViewBag.Title = "401 - Unauthorized";
+}
+<div class="container mt-5">
+    <div class="card border-warning shadow">
+        <div class="card-header bg-warning text-white">
+            <h1 class="card-title mb-0">401 - Unauthorized</h1>
+        </div>
+        <div class="card-body">
+            <p class="card-text lead">Access Denied. You do not have the required credentials to view this page.</p>
+            <hr>
+            <p>If you believe this is an error, please contact your administrator.</p>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Back to Home</a>
+        </div>
+    </div>
+</div>

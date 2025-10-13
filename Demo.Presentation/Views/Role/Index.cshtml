@@ -58,8 +58,9 @@
                 @foreach (var role in Model)
                 {
                     <tr class="bg-gray-100 border-b dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600">
-                    <td class="px-6 py-4">@Html.DisplayFor(u => role.Id)</td>
+                        <td class="px-6 py-4">@Html.DisplayFor(u => role.Id)</td>
                         <td class="px-6 py-4">@Html.DisplayFor(u => role.Name)</td>
+
                         <partial name="_ButtonsPartialView" model="@role.Id" />
                         <td class="px-6 py-4 text-center">
                             <button type="button"

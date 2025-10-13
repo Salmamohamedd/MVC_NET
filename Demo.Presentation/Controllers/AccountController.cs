@@ -98,6 +98,8 @@ namespace Demo.Presentation.Controllers
         #region ForgotPassword
         [HttpGet]
         public IActionResult ForgetPassword() => View(); // return form with one input field [Email]
+
+        [ValidateAntiForgeryToken]
         [HttpPost]
         public IActionResult SendResetPasswordUrl(ForgetPasswordViewModel forgetPasswordViewModel)
         {
@@ -141,6 +143,7 @@ namespace Demo.Presentation.Controllers
             return View();
             // pass email, token
         }
+        [ValidateAntiForgeryToken]
         [HttpPost]
         public IActionResult ResetPassword(ResetPasswordViewModel resetPasswordViewModel)
         {
